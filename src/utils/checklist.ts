@@ -26,6 +26,13 @@ export function removeChecklistItem(
   return checklist.filter((item) => item.id !== id);
 }
 
+export function setAllChecklistItems(
+  checklist: ChecklistItem[],
+  done: boolean,
+): ChecklistItem[] {
+  return checklist.map((item) => ({ ...item, done }));
+}
+
 export function checklistProgress(checklist: ChecklistItem[]): {
   done: number;
   total: number;

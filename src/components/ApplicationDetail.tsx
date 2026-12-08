@@ -18,6 +18,7 @@ import {
   addChecklistItem,
   checklistProgress,
   removeChecklistItem,
+  setAllChecklistItems,
   toggleChecklistItem,
 } from "../utils/checklist";
 import { appendActivityLog } from "../utils/activityLog";
@@ -249,6 +250,25 @@ export function ApplicationDetail({
             {progress.done}/{progress.total} selesai
           </span>
         </h3>
+        {application.checklist.length > 0 && (
+          <button
+            type="button"
+            className="checklist-bulk"
+            onClick={() =>
+              onUpdate(application.id, (prev) => ({
+                ...prev,
+                checklist: setAllChecklistItems(
+                  prev.checklist,
+                  progress.done < progress.total,
+                ),
+              }))
+            }
+          >
+            {progress.done < progress.total
+              ? "Centang semua"
+              : "Batal centang semua"}
+          </button>
+        )}
         <div
           className="progress-bar"
           role="progressbar"

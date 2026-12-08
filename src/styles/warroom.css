@@ -180,3 +180,11 @@ html[data-theme="dark"] .ap-form { background:var(--panel);border-color:var(--li
 html[data-theme="dark"] .ap-form input,html[data-theme="dark"] .ap-form select { background:var(--bg)!important;border-color:var(--line)!important;color:var(--text); }
 html[data-theme="dark"] .ap-detail { background:var(--panel);border-color:var(--line);color:var(--text); }
 @media(max-width:560px) { .wr-filters input[type="search"],.wr-filters select { flex:1 1 100%; }.wr-toggle { flex:1 1 100%; }.wr-page-head h1 { font-size:24px; } }
+
+/* Tombol aksi massal checklist: kecil, sejajar kiri di bawah judul seksi. */
+.checklist-bulk {
+  margin: 0.35rem 0 0.25rem;
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  font-weight: 510;
+}
