@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { JobListing, SkillMatch } from "../types";
+import { matchScoreVariant } from "../utils/skillMatch";
 
 interface JobCardProps {
   job: JobListing;
@@ -10,7 +11,7 @@ interface JobCardProps {
 
 /** Kartu lowongan dengan match score ring dan skill tags. */
 export function JobCard({ job, match, alreadyApplied, onSave }: JobCardProps) {
-  const variant = match.score >= 50 ? "high" : match.score >= 20 ? "mid" : "low";
+  const variant = matchScoreVariant(match.score);
 
   return (
     <article className="job-card">
